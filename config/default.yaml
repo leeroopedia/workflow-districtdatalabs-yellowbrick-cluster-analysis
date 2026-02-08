@@ -1,0 +1,39 @@
+# Cluster Analysis Pipeline Configuration
+# ========================================
+# Default settings for the cluster analysis workflow.
+
+# ── Data Source ──────────────────────────────
+data:
+  # Yellowbrick built-in dataset name.
+  # Options: nfl, mushroom, occupancy, credit, bikeshare
+  dataset: nfl
+
+  # Path to a custom CSV file (overrides dataset above).
+  # csv_path: null
+
+  # Target column name (only for CSV files).
+  # target_column: null
+
+# ── Preprocessing ────────────────────────────
+preprocessing:
+  # Scaling strategy: standard, minmax, robust
+  scaler: standard
+
+# ── Elbow Method ─────────────────────────────
+elbow:
+  # Range of K values to evaluate: [min, max]
+  k_range: [2, 12]
+
+  # Scoring metric: distortion, silhouette, calinski_harabasz
+  metric: distortion
+
+  # Show timing curve on the elbow plot
+  timings: true
+
+# ── Output ───────────────────────────────────
+output:
+  # Directory for saved plots and results
+  dir: output
+
+  # Save plots as PNG files
+  save_plots: true
